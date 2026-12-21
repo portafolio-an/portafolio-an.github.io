@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angel: el mapa de lo que hago</title>
+<meta name="description" content="Estudio Enfermería en la Ciudad de México y hago páginas, juegos y herramientas. Este es el mapa de mis proyectos.">
+<meta property="og:title" content="Angel: el mapa de lo que hago">
+<meta property="og:description" content="Mis proyectos como un mapa del Metro: salud, 3D, IA y datos.">
+<meta property="og:image" content="https://portafolio-an.github.io/img/vista.jpg">
+<meta property="og:url" content="https://portafolio-an.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dd2478'/%3E%3Cpath d='M7 22V13a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e0b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--papel:#0e0b14;--tinta:#f6f2fc;--suave:#bdb4cd;--raya:#ffffff24;--c1:#dd2478;--c2:#2d73d2;--c3:#c8520c;--f1:#ff4fa3;--f2:#4da3ff;--f3:#ff8a3c;
+--titulo:"Unbounded",system-ui,sans-serif;--texto:"Figtree",system-ui,sans-serif;color-scheme:dark}
+@property --g1{syntax:"<color>";inherits:true;initial-value:#6b2cff}
+@property --g2{syntax:"<color>";inherits:true;initial-value:#ff2d8a}
+.l1{--l:var(--c1);--f:var(--f1)}.l2{--l:var(--c2);--f:var(--f2)}.l3{--l:var(--c3);--f:var(--f3)}.t2{--m:var(--c2)}.t3{--m:var(--c3)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:1.1rem/1.6 var(--texto)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--titulo);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0 0 .8em}ul,ol{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:6px}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;z-index:9;background:var(--papel);padding:10px}
+.portada,.linea,.yo{max-width:1240px;margin:0 auto;padding:0 20px}
+.portada{padding-top:max(28px,env(safe-area-inset-top))}
+h1{font-size:clamp(1.9rem,8.4vw,3.6rem);font-weight:800;letter-spacing:-.03em}
+.saludo p{max-width:56ch;margin:16px 0 0;color:var(--suave)}
+
+.mapa{position:relative;aspect-ratio:360/640;margin:20px auto 0;max-width:460px}
+.vias{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vias.ancho{display:none}
+.via{fill:none;stroke:var(--l);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.tren{fill:#fff;offset-distance:0%;animation:viaje 5s .4s ease-in-out both}
+@keyframes viaje{0%{offset-distance:0%;opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.mapa li{position:absolute;left:var(--mx);top:var(--my);width:0;height:0}
+.mapa a{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;text-decoration:none;--t:clamp(50px,15vw,62px)}
+.picto{display:block;width:var(--t);height:var(--t);padding:calc(var(--t)*.15);border-radius:calc(var(--t)*.26);background:var(--l);box-shadow:0 0 0 4px var(--papel)}
+.transbordo .picto{background:linear-gradient(135deg,var(--l) 50%,var(--m) 50%);box-shadow:0 0 0 3px var(--papel),0 0 0 6px var(--tinta)}
+.mapa a span{position:absolute;top:calc(100% + 8px);width:max-content;max-width:104px;background:var(--papel);padding:1px 5px;border-radius:5px;font-weight:600;font-size:.86rem;line-height:1.15;text-align:center}
+.mapa .picto{transition:transform .18s}
+.mapa a:hover .picto,.mapa a:active .picto{transform:scale(1.12)}
+.mapa a:hover span{text-decoration:underline}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px 24px;padding:12px 0 8px;font-weight:600;font-size:1rem}
+.leyenda li,.leyenda a{display:flex;align-items:center;gap:9px;min-height:40px;text-decoration:none}
+.leyenda a:hover{text-decoration:underline}
+.num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--l);color:#fff;font:800 1rem var(--titulo)}
+.muestra{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%);box-shadow:0 0 0 2px var(--papel),0 0 0 4px var(--tinta)}
+
+.linea{padding-top:72px}
+.linea>header{display:flex;gap:16px;align-items:flex-start;--n:58px}
+.linea>header .num{width:var(--n);height:var(--n);font-size:1.7rem}
+h2{font-size:clamp(1.5rem,6vw,2.5rem);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.linea>header p{margin:6px 0 0;color:var(--suave)}
+.linea>ol{position:relative;margin-left:29px;border-left:11px solid var(--l);transform:translateX(-5.5px);padding-top:28px}
+.linea>ol{border-bottom-left-radius:6px}
+.estacion{position:relative;padding:0 0 56px 40px;--t:46px;outline-offset:8px}
+.estacion:last-child{padding-bottom:20px}
+.estacion>.picto{position:absolute;left:-28.5px;top:0}
+.estacion h3{font-size:1.3rem;font-weight:600;min-height:46px;display:flex;align-items:center;margin-left:-4px}
+.estacion .info>p{max-width:52ch}
+.tip{color:var(--suave)}
+.cambio{font-weight:600;font-size:1rem}
+.ir{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:4px}
+.ir a:not(.boton){font-weight:600;padding:8px 0}
+.boton{background:var(--l,var(--tinta));color:#fff;font-weight:600;text-decoration:none;border-radius:12px;padding:11px 18px}
+.yo .boton{background:var(--tinta);color:var(--papel)}
+.boton:hover{text-decoration:underline}
+.foto{display:block;position:relative;margin-top:22px}
+.foto img{display:block;width:100%;height:auto}
+.captura{position:relative;border-radius:14px;box-shadow:0 0 0 1px var(--raya)}
+.reflejo{position:absolute;inset:0;height:100%!important;filter:blur(38px) saturate(2.2) brightness(1.35);opacity:.12;transform:scale(1.04);transition:opacity .8s}
+.estacion.encendida .reflejo{opacity:.85}
+.estacion:target h3{text-decoration:underline;text-decoration-color:var(--l);text-decoration-thickness:5px;text-underline-offset:7px}
+
+.yo{padding-top:88px;padding-bottom:calc(72px + env(safe-area-inset-bottom));display:grid;gap:18px}
+.yo>div{max-width:60ch}.yo h3{font-size:1.1rem;font-weight:600;margin:1.4em 0 .4em}
+
+@media (min-width:860px){
+ .portada{padding-top:44px}
+ .saludo{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end}.saludo p{margin:0}
+ .mapa{aspect-ratio:1200/600;max-width:none;margin-top:8px}
+ .vias.ancho{display:block}.vias.alto{display:none}
+ .via{stroke-width:14}
+ .mapa li{left:var(--x);top:var(--y)}
+ .mapa a{--t:clamp(56px,5.800vw,74px)}
+ .mapa a span{font-size:1rem;max-width:132px;top:calc(100% + 10px)}
+ .mapa .arriba a span{top:auto;bottom:calc(100% + 10px)}
+ .mapa .derecha a span{top:50%;left:calc(100% + 14px);transform:translateY(-50%);text-align:left}
+ .estacion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding-bottom:72px;padding-left:52px;--t:60px}
+ .estacion>.picto{left:-35.5px}.estacion h3{min-height:60px;font-size:1.6rem}
+ .foto{margin:0}
+ .yo{grid-template-columns:1fr 1.6fr;gap:48px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tren{display:none}*{transition:none!important}}
+/* Luz LED */
+.ambiente{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:--g1 .9s,--g2 .9s;
+ background:radial-gradient(70vmax 55vmax at 8% 0%,color-mix(in oklab,var(--g1) 46%,transparent),transparent 70%),radial-gradient(75vmax 60vmax at 100% 100%,color-mix(in oklab,var(--g2) 38%,transparent),transparent 70%),var(--papel)}
+body{background:var(--papel);isolation:isolate}
+.saludo p,.linea>header p,.tip{color:var(--tinta);opacity:.86}
+.via{stroke:var(--f);stroke-width:9}
+.halo{fill:none;stroke:var(--f);stroke-width:26;stroke-linecap:round;stroke-linejoin:round;opacity:.5;filter:blur(13px)}
+.nucleo{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.halo,.via,.nucleo{animation:prender .9s both steps(1)}
+.l2.halo,.l2.via,.l2.nucleo{animation-delay:.35s}.l3.halo,.l3.via,.l3.nucleo{animation-delay:.7s}
+@keyframes prender{0%{opacity:.08}25%{opacity:.7}35%{opacity:.1}60%{opacity:.8}68%{opacity:.25}}
+.tren{filter:drop-shadow(0 0 7px #fff)}
+.mapa .picto{box-shadow:0 0 0 2px var(--f),0 0 22px 1px color-mix(in srgb,var(--f) 60%,transparent);transition:transform .18s,box-shadow .3s}
+.mapa .transbordo .picto{box-shadow:0 0 0 3px var(--papel),0 0 0 5px #fff,0 0 26px 4px color-mix(in srgb,#fff 45%,transparent)}
+.mapa .encendida .picto{box-shadow:0 0 0 3px #fff,0 0 30px 8px var(--g1),0 0 90px 34px color-mix(in srgb,var(--g2) 65%,transparent)!important}
+.mapa a span{background:#0e0b14d9;color:#fff}
+.estacion>.picto{box-shadow:0 0 0 4px var(--papel),0 0 24px 6px color-mix(in srgb,var(--f) 55%,transparent)}
+.estacion.transbordo>.picto{box-shadow:0 0 0 3px var(--papel),0 0 0 5px #fff,0 0 24px 7px color-mix(in srgb,#fff 35%,transparent)}
+.linea>ol{border-left-color:var(--f);filter:none}
+.linea>ol::before{content:"";position:absolute;left:-11px;top:0;bottom:0;width:11px;box-shadow:0 0 26px 3px color-mix(in srgb,var(--f) 75%,transparent);background:linear-gradient(90deg,transparent 32%,#fffc 32% 68%,transparent 68%);border-radius:6px}
+.num{box-shadow:0 0 20px 2px color-mix(in srgb,var(--f) 60%,transparent)}
+.boton:hover{box-shadow:0 0 26px 3px color-mix(in srgb,var(--f,#fff) 60%,transparent);text-decoration:none}
+.estacion:target h3{text-decoration-color:var(--f)}
+.letrero{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:5;margin:10px auto 0;width:min(1200px,calc(100% - 24px));height:50px;padding:7px 10px;border-radius:10px;background:#050308;box-shadow:0 0 0 1px #ffffff2b,0 0 34px -4px var(--g1)}
+.letrero canvas{display:block;width:100%;height:36px}
+@media (min-width:860px){.via{stroke-width:11}.nucleo{stroke-width:3.4}.halo{stroke-width:34}.mapa{margin-top:26px}}
+@media (prefers-reduced-motion:reduce){.halo,.via,.nucleo{animation:none}.ambiente,.reflejo{transition:none}}
+@media (prefers-contrast:more){.ambiente{background:var(--papel)}}
+.letrero{height:41px}.letrero canvas{height:27px}
+.mapa a span{text-shadow:0 1px 4px #000,0 0 10px #000}
+@media (min-width:860px){.letrero{height:50px}.letrero canvas{height:36px}.mapa a span{background:none}}
+.sonido{position:fixed;z-index:6;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:50px;height:50px;padding:12px;border:0;border-radius:50%;background:#050308;color:#ffb52e;box-shadow:0 0 0 1px #ffffff40,0 0 22px -2px #ffb52e;cursor:pointer}
+.sonido svg{display:block}.sonido .tache,.sonido[aria-pressed="false"] .ondas{display:none}.sonido[aria-pressed="false"] .tache{display:block}
+.sonido[aria-pressed="false"]{color:#bdb4cd;box-shadow:0 0 0 1px #ffffff40}
+.yo{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<div class="ambiente" aria-hidden="true"></div>
+<a class="saltar" href="#linea-1">Saltar a los proyectos</a>
+<main>
+<div class="letrero" aria-hidden="true"><canvas></canvas></div>
+<section class="portada">
+  <div class="saludo">
+    <h1>Soy Angel. Este es el mapa de lo que hago.</h1>
+    <p>Estudio Enfermería en la Ciudad de México y hago páginas, juegos y herramientas. Cada línea es un tema y cada estación es un proyecto. Toca una y baja ahí.</p>
+  </div>
+  <div class="mapa"><svg class="vias ancho" viewBox="0 0 1200 600" aria-hidden="true"><path class="halo l1" d="M90 120H900Q940 120 940 160V440"/><path class="via l1" d="M90 120H900Q940 120 940 160V440"/><path class="nucleo l1" d="M90 120H900Q940 120 940 160V440"/><path class="halo l2" d="M570 120V440H940"/><path class="via l2" d="M570 120V440H940"/><path class="nucleo l2" d="M570 120V440H940"/><path class="halo l3" d="M90 520H290Q306 520 318 508L374 452Q386 440 402 440H570"/><path class="via l3" d="M90 520H290Q306 520 318 508L374 452Q386 440 402 440H570"/><path class="nucleo l3" d="M90 520H290Q306 520 318 508L374 452Q386 440 402 440H570"/><rect class="tren" style="offset-path:path('M90 120H900Q940 120 940 160V440')" x="-13" y="-4" width="26" height="8" rx="4"/><rect class="tren" style="offset-path:path('M570 120V440H940')" x="-13" y="-4" width="26" height="8" rx="4"/><rect class="tren" style="offset-path:path('M90 520H290Q306 520 318 508L374 452Q386 440 402 440H570')" x="-13" y="-4" width="26" height="8" rx="4"/></svg><svg class="vias alto" viewBox="0 0 360 640" aria-hidden="true"><path class="halo l1" d="M55 60H285Q305 60 305 80V172Q305 192 285 192H75Q55 192 55 212V456"/><path class="via l1" d="M55 60H285Q305 60 305 80V172Q305 192 285 192H75Q55 192 55 212V456"/><path class="nucleo l1" d="M55 60H285Q305 60 305 80V172Q305 192 285 192H75Q55 192 55 212V456"/><path class="halo l2" d="M305 192V456H55"/><path class="via l2" d="M305 192V456H55"/><path class="nucleo l2" d="M305 192V456H55"/><path class="halo l3" d="M55 574H285Q305 574 305 554V456"/><path class="via l3" d="M55 574H285Q305 574 305 554V456"/><path class="nucleo l3" d="M55 574H285Q305 574 305 554V456"/><rect class="tren" style="offset-path:path('M55 60H285Q305 60 305 80V172Q305 192 285 192H75Q55 192 55 212V456')" x="-13" y="-4" width="26" height="8" rx="4"/><rect class="tren" style="offset-path:path('M305 192V456H55')" x="-13" y="-4" width="26" height="8" rx="4"/><rect class="tren" style="offset-path:path('M55 574H285Q305 574 305 554V456')" x="-13" y="-4" width="26" height="8" rx="4"/></svg><ul><li class="l1 transbordo t2 arriba" data-e="corazon" style="--g1:#ff2d4a;--g2:#ff8f7a;--x:47.500%;--y:20.000%;--mx:84.722%;--my:30.000%"><a href="#corazon"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="none" d="M24 41C9 31 5 23 7 16c2-8 12-9 17-2 5-7 15-6 17 2 2 7-2 15-17 25Z"/><path stroke="var(--l)" d="M9 24h8l3-6 5 12 3-6h11"/></svg><span>Corazón 3D</span></a></li><li class="l1 transbordo t2 abajo" data-e="nefrologia3d" style="--g1:#ff7a1a;--g2:#1f6bff;--x:78.333%;--y:73.333%;--mx:15.278%;--my:71.250%"><a href="#nefrologia3d"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 41 14v20L24 43 7 34V14ZM7 14l17 9 17-9M24 23v20"/></svg><span>Nefrología 3D</span></a></li><li class="l1 abajo" data-e="nefrologia" style="--g1:#19b5d6;--g2:#ff5d73;--x:62.917%;--y:20.000%;--mx:50.000%;--my:30.000%"><a href="#nefrologia"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="none" d="M19 8C9 8 5 17 6 26s7 14 12 12c4-2 1-6 1-10s4-5 4-10-1-10-4-10ZM31 10c8 0 12 7 11 15s-6 13-10 11c-4-1-1-5-1-9s-3-4-3-9 0-8 3-8Z"/><path d="M20 28c4 3 4 7 4 14M30 28c-4 3-6 7-6 14"/></svg><span>Nefrología ilustrada</span></a></li><li class="l1 derecha" data-e="nefrona" style="--g1:#ffb020;--g2:#8a4dff;--x:78.333%;--y:46.667%;--mx:15.278%;--my:50.625%"><a href="#nefrona"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="#fff"/><path d="M18 13c6-6 9 3 5 6s-9 4-5 8v9c0 7 9 7 9 0V22c0-7 9-7 9-1v21"/></svg><span>Nefrona para tocar</span></a></li><li class="l1 abajo" data-e="inmune" style="--g1:#a883ff;--g2:#ff3f9b;--x:34.167%;--y:20.000%;--mx:84.722%;--my:9.375%"><a href="#inmune"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M24 5 40 11v12c0 10-7 16-16 20C15 39 8 33 8 23V11Z"/><path stroke="var(--l)" stroke-width="4" d="M24 35V24l-8-8M24 24l8-8"/></svg><span>Sistema inmune</span></a></li><li class="l1 abajo" data-e="proceso" style="--g1:#1fd1a5;--g2:#e9f7d0;--x:20.833%;--y:20.000%;--mx:50.000%;--my:9.375%"><a href="#proceso"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 41h8v-8h8v-8h8v-8h8V9h7"/><circle cx="12" cy="16" r="4" fill="#fff"/></svg><span>Proceso de enfermería</span></a></li><li class="l1 abajo" data-e="repaso" style="--g1:#8f86ff;--g2:#ff9d5c;--x:7.500%;--y:20.000%;--mx:15.278%;--my:9.375%"><a href="#repaso"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M24 13C19 8 12 7 5 8v29c7-1 14 0 19 5 5-5 12-6 19-5V8c-7-1-14 0-19 5Z"/><path stroke="var(--l)" d="M24 14v26"/></svg><span>Repaso</span></a></li><li class="l2 derecha" data-e="luz" style="--g1:#12d6e8;--g2:#2456ff;--x:47.500%;--y:46.667%;--mx:84.722%;--my:50.625%"><a href="#luz"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="none" d="M30 6a18 18 0 1 0 12 26A15 15 0 0 1 30 6Z"/><path d="M38 9v12M32 15h12"/></svg><span>Luz de Guardia</span></a></li><li class="l2 transbordo t3 abajo" data-e="oficina" style="--g1:#ff9d2e;--g2:#c2410c;--x:47.500%;--y:73.333%;--mx:84.722%;--my:71.250%"><a href="#oficina"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="18" rx="2" fill="#fff"/><path d="M24 26v7M4 33h40M9 33v9M39 33v9"/><path stroke="var(--l)" d="m17 14 4 3-4 3M24 20h6"/></svg><span>Oficina 3D</span></a></li><li class="l3 abajo" data-e="colmena" style="--g1:#ffc62b;--g2:#ff8a00;--x:34.167%;--y:73.333%;--mx:84.722%;--my:89.688%"><a href="#colmena"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="m16 6 8 4.500v9L16 24l-8-4.500v-9Z"/><path d="m32 6 8 4.500v9L32 24l-8-4.500v-9Z"/><path d="m24 20 8 4.500v9L24 38l-8-4.500v-9Z"/></svg><span>Colmena</span></a></li><li class="l3 abajo" data-e="partidos" style="--g1:#ff6a3d;--g2:#3d8bff;--x:20.833%;--y:86.667%;--mx:50.000%;--my:89.688%"><a href="#partidos"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path fill="#fff" d="m24 16 8 6-3 9H19l-3-9Z"/><path d="M24 6v10M41 19l-9 3M34 39l-5-8M14 39l5-8M7 19l9 3"/></svg><span>Partidos</span></a></li><li class="l3 abajo" data-e="hadex" style="--g1:#25e0c0;--g2:#0c8f7a;--x:7.500%;--y:86.667%;--mx:15.278%;--my:89.688%"><a href="#hadex"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M8 8h32l4 11H4Z"/><path d="M8 20v21h32V20M19 41V28h10v13"/></svg><span>Hadex</span></a></li></ul></div>
+  <ul class="leyenda"><li class="l1"><a href="#linea-1"><span class="num" aria-hidden="true">1</span>Salud</a></li><li class="l2"><a href="#linea-2"><span class="num" aria-hidden="true">2</span>3D</a></li><li class="l3"><a href="#linea-3"><span class="num" aria-hidden="true">3</span>IA, datos y negocio</a></li><li class="clave"><span class="muestra" aria-hidden="true"></span>Transbordo: cruza dos temas</li></ul>
+</section>
+<section class="linea l1" id="linea-1" aria-labelledby="h1"><header><span class="num" aria-hidden="true">1</span><div><h2 id="h1">Salud</h2><p>Lo que estudio, convertido en algo que se toca.</p></div></header><ol><li id="corazon" class="estacion l1 transbordo t2" data-e="corazon" data-nombre="Corazón 3D" data-linea="1" style="--g1:#ff2d4a;--g2:#ff8f7a" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="none" d="M24 41C9 31 5 23 7 16c2-8 12-9 17-2 5-7 15-6 17 2 2 7-2 15-17 25Z"/><path stroke="var(--l)" d="M9 24h8l3-6 5 12 3-6h11"/></svg><div class="info"><h3>Corazón 3D</h3><p>Un corazón que late y se gira. Tocas una cámara, válvula o vaso y te explica qué hace y en qué fase del ciclo cardiaco participa.</p><p class="tip">Prueba el corte de 4 cámaras y el flujo de sangre.</p><p class="cambio">Transbordo con la línea 2, 3D</p><p class="ir"><a class="boton" href="https://nefroipeth.github.io/corazon-vamp/">Abrir Corazón 3D</a><a href="https://github.com/nefroipeth/corazon-vamp" aria-label="Código de Corazón 3D">Ver código</a></p></div><a class="foto" href="https://nefroipeth.github.io/corazon-vamp/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/corazon.jpg" alt="" loading="lazy"><img class="captura" src="img/corazon.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="nefrologia3d" class="estacion l1 transbordo t2" data-e="nefrologia3d" data-nombre="Nefrología 3D" data-linea="1" style="--g1:#ff7a1a;--g2:#1f6bff" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 41 14v20L24 43 7 34V14ZM7 14l17 9 17-9M24 23v20"/></svg><div class="info"><h3>Nefrología 3D</h3><p>Un recorrido por el sistema renal en 10 capítulos, desde el riñón completo hasta la filtración.</p><p class="tip">Entra al recorrido y activa el modo automático.</p><p class="cambio">Transbordo con la línea 2, 3D</p><p class="ir"><a class="boton" href="https://vamp-on.github.io/nefrologia-3d/">Abrir Nefrología 3D</a><a href="https://github.com/vamp-on/nefrologia-3d" aria-label="Código de Nefrología 3D">Ver código</a></p></div><a class="foto" href="https://vamp-on.github.io/nefrologia-3d/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/nefrologia3d.jpg" alt="" loading="lazy"><img class="captura" src="img/nefrologia3d.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="nefrologia" class="estacion l1" data-e="nefrologia" data-nombre="Nefrología" data-linea="1" style="--g1:#19b5d6;--g2:#ff5d73" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="none" d="M19 8C9 8 5 17 6 26s7 14 12 12c4-2 1-6 1-10s4-5 4-10-1-10-4-10ZM31 10c8 0 12 7 11 15s-6 13-10 11c-4-1-1-5-1-9s-3-4-3-9 0-8 3-8Z"/><path d="M20 28c4 3 4 7 4 14M30 28c-4 3-6 7-6 14"/></svg><div class="info"><h3>Nefrología ilustrada</h3><p>Láminas originales, simulador, calculadoras, tarjetas y quiz para estudiar el riñón.</p><p class="tip">Es de uso libre (CC BY 4.0).</p><p class="ir"><a class="boton" href="https://nefroipeth.github.io/">Abrir Nefrología ilustrada</a><a href="https://github.com/nefroipeth/nefroipeth.github.io" aria-label="Código de Nefrología ilustrada">Ver código</a></p></div><a class="foto" href="https://nefroipeth.github.io/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/nefrologia.jpg" alt="" loading="lazy"><img class="captura" src="img/nefrologia.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="nefrona" class="estacion l1" data-e="nefrona" data-nombre="Nefrona para tocar" data-linea="1" style="--g1:#ffb020;--g2:#8a4dff" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="#fff"/><path d="M18 13c6-6 9 3 5 6s-9 4-5 8v9c0 7 9 7 9 0V22c0-7 9-7 9-1v21"/></svg><div class="info"><h3>Nefrona para tocar</h3><p>La nefrona en movimiento: qué se filtra, qué regresa a la sangre y qué sale en la orina.</p><p class="tip">Toca una bolita y síguela.</p><p class="ir"><a class="boton" href="https://nefroipeth.github.io/nefrona/">Abrir Nefrona para tocar</a><a href="https://github.com/nefroipeth/nefrona" aria-label="Código de Nefrona para tocar">Ver código</a></p></div><a class="foto" href="https://nefroipeth.github.io/nefrona/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/nefrona.jpg" alt="" loading="lazy"><img class="captura" src="img/nefrona.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="inmune" class="estacion l1" data-e="inmune" data-nombre="Sistema inmune" data-linea="1" style="--g1:#a883ff;--g2:#ff3f9b" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M24 5 40 11v12c0 10-7 16-16 20C15 39 8 33 8 23V11Z"/><path stroke="var(--l)" stroke-width="4" d="M24 35V24l-8-8M24 24l8-8"/></svg><div class="info"><h3>Sistema inmune</h3><p>Una caricatura en 8 escenas cortas para entender cómo te defiende tu cuerpo.</p><p class="tip">Empieza por la casa y su equipo de seguridad.</p><p class="ir"><a class="boton" href="https://nefroipeth.github.io/inmunologia/">Abrir Sistema inmune</a><a href="https://github.com/nefroipeth/inmunologia" aria-label="Código de Sistema inmune">Ver código</a></p></div><a class="foto" href="https://nefroipeth.github.io/inmunologia/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/inmune.jpg" alt="" loading="lazy"><img class="captura" src="img/inmune.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="proceso" class="estacion l1" data-e="proceso" data-nombre="Proceso" data-linea="1" style="--g1:#1fd1a5;--g2:#e9f7d0" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 41h8v-8h8v-8h8v-8h8V9h7"/><circle cx="12" cy="16" r="4" fill="#fff"/></svg><div class="info"><h3>Proceso de enfermería</h3><p>Los cinco pasos del proceso, uno por uno, con un mapa de decisiones.</p><p class="ir"><a class="boton" href="https://nefroipeth.github.io/proceso-enfermeria/">Abrir Proceso de enfermería</a><a href="https://github.com/nefroipeth/proceso-enfermeria" aria-label="Código de Proceso de enfermería">Ver código</a></p></div><a class="foto" href="https://nefroipeth.github.io/proceso-enfermeria/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/proceso.jpg" alt="" loading="lazy"><img class="captura" src="img/proceso.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="repaso" class="estacion l1" data-e="repaso" data-nombre="Repaso" data-linea="1" style="--g1:#8f86ff;--g2:#ff9d5c" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M24 13C19 8 12 7 5 8v29c7-1 14 0 19 5 5-5 12-6 19-5V8c-7-1-14 0-19 5Z"/><path stroke="var(--l)" d="M24 14v26"/></svg><div class="info"><h3>Repaso</h3><p>Todo mi primer cuatrimestre en un solo lugar, por parcial y por materia.</p><p class="ir"><a class="boton" href="https://repasop3.github.io/">Abrir Repaso</a><a href="https://github.com/repasop3/repasop3.github.io" aria-label="Código de Repaso">Ver código</a></p></div><a class="foto" href="https://repasop3.github.io/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/repaso.jpg" alt="" loading="lazy"><img class="captura" src="img/repaso.jpg" alt="" width="1000" height="625" loading="lazy"></a></li></ol></section><section class="linea l2" id="linea-2" aria-labelledby="h2"><header><span class="num" aria-hidden="true">2</span><div><h2 id="h2">3D</h2><p>Lugares para meterse y caminar.</p><p class="pasan">También pasa por <a href="#corazon">Corazón 3D</a> y <a href="#nefrologia3d">Nefrología 3D</a>.</p></div></header><ol><li id="luz" class="estacion l2" data-e="luz" data-nombre="Luz de Guardia" data-linea="2" style="--g1:#12d6e8;--g2:#2456ff" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="none" d="M30 6a18 18 0 1 0 12 26A15 15 0 0 1 30 6Z"/><path d="M38 9v12M32 15h12"/></svg><div class="info"><h3>Luz de Guardia</h3><p>Un juego: te toca el turno de noche en un hospital y el reloj ya está corriendo. Es una simulación, no sustituye protocolos clínicos.</p><p class="tip">Recibe el turno y no pierdas de vista tus pendientes.</p><p class="ir"><a class="boton" href="https://vamp-on.github.io/luz-de-guardia/">Abrir Luz de Guardia</a><a href="https://github.com/vamp-on/luz-de-guardia" aria-label="Código de Luz de Guardia">Ver código</a></p></div><a class="foto" href="https://vamp-on.github.io/luz-de-guardia/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/luz.jpg" alt="" loading="lazy"><img class="captura" src="img/luz.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="oficina" class="estacion l2 transbordo t3" data-e="oficina" data-nombre="Oficina 3D" data-linea="2" style="--g1:#ff9d2e;--g2:#c2410c" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="18" rx="2" fill="#fff"/><path d="M24 26v7M4 33h40M9 33v9M39 33v9"/><path stroke="var(--l)" d="m17 14 4 3-4 3M24 20h6"/></svg><div class="info"><h3>Oficina 3D</h3><p>La oficina donde trabajaba mi equipo de agentes de IA. Se puede recorrer, con todo y gimnasio.</p><p class="tip">Camina por ella o toca a un compañero.</p><p class="cambio">Transbordo con la línea 3, IA, datos y negocio</p><p class="ir"><a class="boton" href="https://vamp-on.github.io/oficina/">Abrir Oficina 3D</a><a href="https://github.com/vamp-on/oficina" aria-label="Código de Oficina 3D">Ver código</a></p></div><a class="foto" href="https://vamp-on.github.io/oficina/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/oficina.jpg" alt="" loading="lazy"><img class="captura" src="img/oficina.jpg" alt="" width="1000" height="625" loading="lazy"></a></li></ol></section><section class="linea l3" id="linea-3" aria-labelledby="h3"><header><span class="num" aria-hidden="true">3</span><div><h2 id="h3">IA, datos y negocio</h2><p>Herramientas que hago para mí y para otros.</p><p class="pasan">También pasa por <a href="#oficina">Oficina 3D</a>.</p></div></header><ol><li id="colmena" class="estacion l3" data-e="colmena" data-nombre="Colmena" data-linea="3" style="--g1:#ffc62b;--g2:#ff8a00" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="m16 6 8 4.500v9L16 24l-8-4.500v-9Z"/><path d="m32 6 8 4.500v9L32 24l-8-4.500v-9Z"/><path d="m24 20 8 4.500v9L24 38l-8-4.500v-9Z"/></svg><div class="info"><h3>Colmena</h3><p>Un curso de AI Engineer desde cero, en 13 módulos y con abejas. Lo hice para aprender yo.</p><p class="tip">Toca una palabra subrayada y te la explica.</p><p class="ir"><a class="boton" href="https://colmenai-an.github.io/">Abrir Colmena</a><a href="https://github.com/colmenai-an/colmenai-an.github.io" aria-label="Código de Colmena">Ver código</a></p></div><a class="foto" href="https://colmenai-an.github.io/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/colmena.jpg" alt="" loading="lazy"><img class="captura" src="img/colmena.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="partidos" class="estacion l3" data-e="partidos" data-nombre="Partidos" data-linea="3" style="--g1:#ff6a3d;--g2:#3d8bff" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path fill="#fff" d="m24 16 8 6-3 9H19l-3-9Z"/><path d="M24 6v10M41 19l-9 3M34 39l-5-8M14 39l5-8M7 19l9 3"/></svg><div class="info"><h3>Partidos</h3><p>Pronósticos estadísticos de NBA, NFL y fútbol, comparados con el mercado y con lo que pasó.</p><p class="ir"><a class="boton" href="https://vamp-on.github.io/partidos/">Abrir Partidos</a><a href="https://github.com/vamp-on/partidos" aria-label="Código de Partidos">Ver código</a></p></div><a class="foto" href="https://vamp-on.github.io/partidos/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/partidos.jpg" alt="" loading="lazy"><img class="captura" src="img/partidos.jpg" alt="" width="1000" height="625" loading="lazy"></a></li><li id="hadex" class="estacion l3" data-e="hadex" data-nombre="Hadex" data-linea="3" style="--g1:#25e0c0;--g2:#0c8f7a" tabindex="-1"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M8 8h32l4 11H4Z"/><path d="M8 20v21h32V20M19 41V28h10v13"/></svg><div class="info"><h3>Hadex</h3><p>Mi negocio: sitios web y respuestas automáticas para negocios locales.</p><p class="tip">¿Tienes un negocio? Esta es tu estación.</p><p class="ir"><a class="boton" href="https://vamp-on.github.io/hadex/">Abrir Hadex</a><a href="https://github.com/vamp-on/hadex" aria-label="Código de Hadex">Ver código</a></p></div><a class="foto" href="https://vamp-on.github.io/hadex/" tabindex="-1" aria-hidden="true"><img class="reflejo" src="img/hadex.jpg" alt="" loading="lazy"><img class="captura" src="img/hadex.jpg" alt="" width="1000" height="625" loading="lazy"></a></li></ol></section>
+<section class="yo" aria-labelledby="h-yo">
+  <h2 id="h-yo">Quién maneja</h2>
+  <div>
+    <p>Voy en el primer cuatrimestre de la Licenciatura en Enfermería. Me interesan el rescate y la atención prehospitalaria, la programación y la ciberseguridad, donde apenas empiezo.</p>
+    <p>Hago mis proyectos con ayuda de inteligencia artificial, sobre todo Claude Code y Codex. Varios los hice para estudiar mis propias materias.</p>
+    <h3>En obra</h3>
+    <p>Eliotsic, una biblioteca personal de música para iPhone, Mac y web. Todavía la estoy diseñando.</p>
+    <p class="ir"><a class="boton" href="https://github.com/vamp-on">Mi GitHub</a><a href="https://vamp-on.github.io/hadex/">Trabaja conmigo en Hadex</a></p>
+  </div>
+</section>
+</main>
+<button class="sonido" type="button" aria-label="Sonido de llegada" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4Z"/><path class="ondas" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11"/><path class="tache" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+<script>"use strict";
+// Letrero de puntos: letras de 5x7, una cifra por renglón (bits de izquierda a derecha).
+const L={A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,21,19,17,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,27,17],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,6,8,16,31],3:[30,1,1,14,1,1,30]," ":[0,0,0,0,0,0,0]};
+const lienzo=document.querySelector(".letrero canvas"),ctx=lienzo.getContext("2d");
+const quieto=matchMedia("(prefers-reduced-motion:reduce)");
+const ambiente=document.querySelector(".ambiente"),raiz=document.querySelector(".letrero");
+let matriz=[],color="#ffb52e",corrida=0,cuadro=0;
+
+function puntos(texto){            // 9 renglones: 2 para acentos y 7 de letra
+  const col=[];
+  for(const c of texto.toUpperCase()){
+    const base=c.normalize("NFD")[0],marca=c.normalize("NFD")[1],g=L[base]||L[" "];
+    for(let x=0;x<5;x++){
+      const v=[0,0];
+      if(marca==="\u0301"){if(x===3)v[0]=1;if(x===2)v[1]=1}
+      for(let y=0;y<7;y++)v.push(g[y]>>(4-x)&1);
+      col.push(v);
+    }
+    col.push([0,0,0,0,0,0,0,0,0]);
+  }
+  return col;
+}
+function dibujar(desde){
+  const dpr=devicePixelRatio||1,w=lienzo.clientWidth,h=lienzo.clientHeight,p=h/9;
+  if(lienzo.width!==Math.round(w*dpr)){lienzo.width=Math.round(w*dpr);lienzo.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const n=Math.floor(w/p);
+  for(const prendido of [0,1]){
+    ctx.beginPath();ctx.fillStyle=prendido?color:"#ffffff14";ctx.shadowColor=color;ctx.shadowBlur=prendido?7*dpr:0;
+    for(let x=0;x<n;x++)for(let y=0;y<9;y++){
+      if((matriz[x-desde]?.[y]||0)!==prendido)continue;
+      const cx=x*p+p/2,cy=y*p+p/2;ctx.moveTo(cx+p*.36,cy);ctx.arc(cx,cy,p*.36,0,7);
+    }
+    ctx.fill();
+  }
+  return n;
+}
+function anunciar(texto,c){
+  color=c;matriz=puntos(texto);corrida++;const yo=corrida;cancelAnimationFrame(cuadro);
+  const n=Math.floor(lienzo.clientWidth/(lienzo.clientHeight/9)),largo=matriz.length-1;
+  const cabe=largo<=n,meta=cabe?Math.floor((n-largo)/2):0;
+  if(quieto.matches){dibujar(meta);return}
+  const t0=performance.now();                    // entra corriendo; si no cabe, da una vuelta y se queda al inicio
+  const pasos=cabe?[[n,meta]]:[[n,n-largo],[n,0]];let i=0,ini=t0;
+  (function paso(t){
+    if(yo!==corrida)return;
+    const [a,b]=pasos[i],dur=Math.abs(a-b)*(cabe?7:16),k=Math.min(1,Math.max(0,(t-ini)/dur));
+    dibujar(Math.round(a+(b-a)*(cabe?1-(1-k)**3:k)));
+    if(k===1&&++i<pasos.length){ini=t+700}
+    if(k<1||i<pasos.length)cuadro=requestAnimationFrame(paso);
+  })(t0);
+}
+let actual=null;
+function encender(k){
+  if(k===actual)return;actual=k;
+  document.querySelectorAll("[data-e]").forEach(e=>e.classList.toggle("encendida",e.dataset.e===k));
+  const e=k&&document.getElementById(k),estilo=e&&getComputedStyle(e);
+  for(const v of ["--g1","--g2"])for(const x of [ambiente,raiz])e?x.style.setProperty(v,estilo.getPropertyValue(v)):x.style.removeProperty(v);
+  anunciar(e?e.dataset.nombre:"Elige una estación",e?estilo.getPropertyValue("--g1"):"#ffb52e");
+}
+const visibles=new Map();let parada=null;
+const elegir=()=>{                               // la estación más centrada en la pantalla
+  let mejor=null,m=.35;visibles.forEach((r,k)=>{if(r>m){m=r;mejor=k}});encender(mejor);if(mejor!==parada){parada=mejor;llegar(mejor)}
+};
+const ojo=new IntersectionObserver(es=>{es.forEach(e=>visibles.set(e.target.id,e.isIntersecting?e.intersectionRatio:0));elegir()},{rootMargin:"-18% 0px -22% 0px",threshold:[0,.2,.4,.6,.8,1]});
+document.querySelectorAll(".estacion").forEach(e=>ojo.observe(e));
+document.querySelectorAll(".mapa li").forEach(li=>{
+  const a=li.firstElementChild,k=li.dataset.e;
+  a.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")encender(k)});
+  a.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")elegir()});
+  a.addEventListener("focus",()=>encender(k));a.addEventListener("blur",elegir);
+});
+let ancho=0;new ResizeObserver(()=>{if(lienzo.clientWidth!==ancho){ancho=lienzo.clientWidth;const k=actual;actual=undefined;encender(k)}}).observe(lienzo);
+
+/* «Tururú» de llegada: La, Sol, La. Notas, ritmo y armónicos medidos en un audio del Metro de la CDMX;
+   el sonido se genera aquí, no es la grabación. [frecuencia en Hz, inicio en segundos] */
+const TURURU=[[438,0],[388.5,.2],[438,.4]],FIN=.62,CAIDA=.3,VOLUMEN=.2;
+const ARMONICOS=[0,1,.2,.14,.24,.08,.03];       // el 4.º va más bajo que en el original para que no lastime
+function tururu(ac,salida,t0){
+  const voz=ac.createOscillator(),env=ac.createGain(),filtro=ac.createBiquadFilter(),eco=ac.createDelay(.5),nivelEco=ac.createGain();
+  voz.setPeriodicWave(ac.createPeriodicWave(new Float32Array(ARMONICOS.length),new Float32Array(ARMONICOS)));
+  // una sola voz que cambia de nota sin cortarse: por eso suena ligado
+  voz.frequency.setValueAtTime(TURURU[0][0],t0);
+  TURURU.slice(1).forEach(([hz,ini])=>voz.frequency.setTargetAtTime(hz,t0+ini,.006));
+  filtro.type="lowpass";filtro.frequency.value=2400;filtro.Q.value=.3;
+  env.gain.setValueAtTime(0,t0);env.gain.linearRampToValueAtTime(VOLUMEN,t0+.03);
+  env.gain.setValueAtTime(VOLUMEN,t0+FIN);env.gain.setTargetAtTime(0,t0+FIN,CAIDA/5);
+  eco.delayTime.value=.09;nivelEco.gain.value=.12;
+  voz.connect(filtro).connect(env).connect(salida);env.connect(eco).connect(nivelEco).connect(salida);
+  voz.start(t0);voz.stop(t0+FIN+CAIDA*2);
+}
+let audio=null,sonadas=0,ultima=null,callarHasta=0,espera=0,mudo=false;
+try{mudo=localStorage.getItem("mudo")==="1"}catch{}
+const boton=document.querySelector(".sonido");
+function sonar(k,forzar){
+  clearTimeout(espera);
+  if(!k||(k===ultima&&!forzar))return;
+  ultima=k;
+  if(mudo||!audio||document.hidden)return;
+  audio.resume().then(()=>{tururu(audio,audio.destination,audio.currentTime+.03);sonadas++});
+}
+// El navegador solo permite sonido después del primer toque en la página.
+const activar=()=>{if(!audio){const A=window.AudioContext||window.webkitAudioContext;if(A)audio=new A()}if(audio&&!mudo)audio.resume()};
+for(const e of ["pointerup","click","keydown"])addEventListener(e,activar,{capture:true,passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  const k=a.hash.slice(1);
+  if(document.getElementById(k)?.matches(".estacion"))a.addEventListener("click",()=>{callarHasta=performance.now()+1800;sonar(k,true)});
+});
+function llegar(k){                              // al bajar con el dedo suena cuando te quedas en una estación
+  clearTimeout(espera);
+  espera=setTimeout(()=>{if(performance.now()<callarHasta)return;k?sonar(k):ultima=null},450);
+}
+function pintarBoton(){boton.setAttribute("aria-pressed",String(!mudo));boton.title=mudo?"Activar sonido":"Silenciar"}
+boton.addEventListener("click",()=>{mudo=!mudo;try{localStorage.setItem("mudo",mudo?"1":"0")}catch{}pintarBoton();if(!mudo){activar();sonar(actual||"prueba",true)}});
+pintarBoton();
+</script>
+</body>
+</html>
